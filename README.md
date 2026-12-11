@@ -2,7 +2,7 @@
 
 CNN for synthetic image classification, Grad-CAM and group-wise evaluation.
 
-**Status:** Educational engineering prototype using synthetic data only. AI-assisted implementation; review before claiming independent authorship. Not clinically validated or suitable for patient care or safety-critical deployment.
+**Status:** Educational engineering prototype with a synthetic interactive demo and a separate public-dataset benchmark. AI-assisted implementation; review before claiming independent authorship. Not clinically validated or suitable for patient care or safety-critical deployment.
 
 ## Quick start
 
@@ -73,3 +73,15 @@ flowchart LR
 ```
 
 Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/MedVision-AI/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.
+
+
+## V5 — Public dataset benchmark: BreastMNIST (MedMNIST v2)
+
+MedMNIST v2, Yang et al., Scientific Data 10, 41 (2023), https://doi.org/10.1038/s41597-022-01721-8; https://medmnist.com/v2; BreastMNIST CC BY 4.0, source dataset attribution is listed in the official MedMNIST metadata. Official train/validation/test partitions (546/78/156), class-weighted CNN, validation-only checkpoint selection, aggregate test metrics. This is a separate research benchmark, not a diagnostic service. No images or individual predictions are uploaded.
+
+```bash
+python -m pip install -r requirements-public.txt
+python public_benchmark.py
+```
+
+The separate [public benchmark workflow](https://github.com/Devil-506/MedVision-AI/actions/workflows/public-benchmark.yml) downloads public data as needed and publishes only aggregate metrics and dependency versions. The interactive dashboard still uses synthetic data. No results are asserted until the workflow has actually completed. Raw datasets remain outside version control.

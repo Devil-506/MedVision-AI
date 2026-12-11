@@ -5,3 +5,7 @@ __pycache__/
 outputs/
 *.sqlite3
 .pytest_cache/
+data/
+benchmark-evidence/
+screenshots/
+streamlit.log
