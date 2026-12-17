@@ -1,0 +1,98 @@
+{
+  "training_seed": 1,
+  "held_out": [
+    {
+      "seed": 19,
+      "n": 120,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "brier_score": 6.0852744354633614e-06,
+      "ece_10_bins": 0.0020142793655395508,
+      "noise_groups": {
+        "0": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      },
+      "noise_group_accuracy_gap": 0.0
+    },
+    {
+      "seed": 71,
+      "n": 120,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "brier_score": 6.188421593833482e-06,
+      "ece_10_bins": 0.0020374655723571777,
+      "noise_groups": {
+        "0": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      },
+      "noise_group_accuracy_gap": 0.0
+    },
+    {
+      "seed": 113,
+      "n": 120,
+      "accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "brier_score": 8.05114905233495e-06,
+      "ece_10_bins": 0.0022042393684387207,
+      "noise_groups": {
+        "0": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "1": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      },
+      "noise_group_accuracy_gap": 0.0
+    }
+  ],
+  "gradcam": {
+    "shape": [
+      32,
+      32
+    ],
+    "min": 0.0,
+    "max": 1.0
+  },
+  "warning": "Artificial noise groups, not demographic fairness. No clinical imaging."
+}
