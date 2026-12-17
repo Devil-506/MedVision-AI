@@ -38,6 +38,10 @@ flowchart LR
 
 Synthetic 32×32 grayscale Gaussian spot images → CNN → class scores → Grad-CAM heatmap. Held-out generator seed. Two artificial noise groups, not demographic categories. Output heatmap generated in outputs/gradcam.png. No real imaging or clinical conclusions.
 
+## Compare your run with the published results
+
+Open **Engineering evidence** to inspect the saved measurements. Select **Run extended validation** to calculate a fresh set under the same conditions. The table shows both runs and their signed differences. Select **Export measurements CSV** to save the comparison. Measurements may vary by machine and library version.
+
 ## Reproduce the validation
 
 Evaluate the trained CNN on three disjoint synthetic generation seeds, reporting confusion matrices, Brier score, ten-bin expected calibration error and artificial noise-group accuracy gap. Grad-CAM dimensions and numerical range are recorded. This is not a medical imaging or demographic fairness study.
