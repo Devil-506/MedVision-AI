@@ -1,0 +1,28 @@
+{
+  "dataset": "BreastMNIST 28x28",
+  "labels": {
+    "0": "malignant",
+    "1": "normal, benign"
+  },
+  "split_sizes": {
+    "train": 546,
+    "val": 78,
+    "test": 156
+  },
+  "selected_epoch": 17,
+  "validation_balanced_accuracy": 0.5639097744360902,
+  "test_balanced_accuracy": 0.6033834586466166,
+  "test_auc_class_0": 0.6432748538011696,
+  "confusion_matrix_labels_0_1": [
+    [
+      26,
+      16
+    ],
+    [
+      47,
+      67
+    ]
+  ],
+  "limitation": "Published split, small low-resolution benchmark, no independent clinical validation. Test not used for checkpoint selection.",
+  "evidence_run": "https://github.com/Devil-506/MedVision-AI/actions/runs/50263376705"
+}
