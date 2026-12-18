@@ -1,4 +1,5 @@
-import argparse,json,copy
+import argparse,json,copy,sys
+from contextlib import redirect_stdout
 from pathlib import Path
 import numpy as np,torch
 from torch import nn
@@ -32,4 +33,7 @@ def run(root="data/medmnist",epochs=18):
     return {"dataset":"BreastMNIST 28x28","labels":INFO["breastmnist"]["label"],"split_sizes":{k:len(v[1]) for k,v in splits.items()},"selected_epoch":best_epoch,"validation_balanced_accuracy":best_score,"test_balanced_accuracy":float(balanced_accuracy_score(labels,pred)),"test_auc_class_0":float(roc_auc_score(labels==0,p[:,0])),"confusion_matrix_labels_0_1":confusion_matrix(labels,pred,labels=[0,1]).tolist(),"limitation":"Published split, small low-resolution benchmark, no independent clinical validation. Test not used for checkpoint selection."}
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--root",default="data/medmnist");p.add_argument("--epochs",type=int,choices=range(1,41),default=18);a=p.parse_args()
-    print(json.dumps(run(a.root,a.epochs),indent=2,allow_nan=False))
+    # Dataset download notices must not corrupt the machine-readable report.
+    with redirect_stdout(sys.stderr):
+        result=run(a.root,a.epochs)
+    print(json.dumps(result,indent=2,allow_nan=False))
