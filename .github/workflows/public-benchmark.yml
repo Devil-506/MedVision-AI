@@ -22,6 +22,8 @@ jobs:
           mkdir -p benchmark-evidence
           python public_benchmark.py > benchmark-evidence/results.json
           python -m json.tool benchmark-evidence/results.json
+          python public_benchmark.py --architecture spatial --epochs 30 > benchmark-evidence/spatial-results.json
+          python -m json.tool benchmark-evidence/spatial-results.json
           python -m pip freeze > benchmark-evidence/environment.txt
       - uses: actions/upload-artifact@v4
         with:
