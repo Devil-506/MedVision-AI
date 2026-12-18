@@ -71,6 +71,19 @@ Balanced accuracy **60.34%**, ROC AUC **0.6433**, 156 held-out images. The model
 
 [Permanent aggregate report](docs/public-benchmark-2026-12-18.json) · [Successful CI execution](https://github.com/Devil-506/MedVision-AI/actions/runs/50263376705). This is a research benchmark, not clinical or embedded-device validation.
 
+## Spatial CNN experiment (18 December 2026)
+
+The exploratory variant uses convolutional blocks with batch normalization, coarse spatial pooling, dropout, weight decay and train-only augmentation. Checkpoint selection uses validation balanced accuracy. The same published test partition was examined previously, so this comparison is development evidence, not an independent final evaluation.
+
+| Model | Balanced accuracy | ROC AUC | False positives | False negatives |
+|---|---:|---:|---:|---:|
+| Original CNN | 60.34% | 0.6433 | 47 | 16 |
+| Spatial CNN | 81.14% | 0.8891 | 5 | 14 |
+
+[Complete comparison](docs/spatial-comparison-2026-12-18.json) · [CI execution](https://github.com/Devil-506/MedVision-AI/actions/runs/50269930825)
+
+Reproduce with `python public_benchmark.py --architecture spatial --epochs 30`. The synthetic Grad-CAM dashboard remains a separate experiment; the medical benchmark is not deployed for diagnosis.
+
 ## Scope and development
 
 This educational prototype was developed with AI assistance. It has no clinical validation and should never guide patient care or safety-critical decisions. See the [security notes](SECURITY.md).
