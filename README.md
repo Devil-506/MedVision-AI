@@ -65,6 +65,12 @@ python public_benchmark.py
 
 The separate [public benchmark workflow](https://github.com/Devil-506/MedVision-AI/actions/workflows/public-benchmark.yml) downloads public data as needed and publishes only aggregate metrics and dependency versions. The interactive dashboard still uses synthetic data. Raw datasets remain outside version control.
 
+## Measured public benchmark (18 December 2026)
+
+Balanced accuracy **60.34%**, ROC AUC **0.6433**, 156 held-out images. The model missed 16 of 42 malignant labels and classified 47 of 114 normal/benign labels as malignant. The synthetic benchmark does not predict performance on real images.
+
+[Permanent aggregate report](docs/public-benchmark-2026-12-18.json) · [Successful CI execution](https://github.com/Devil-506/MedVision-AI/actions/runs/50263376705). This is a research benchmark, not clinical or embedded-device validation.
+
 ## Scope and development
 
 This educational prototype was developed with AI assistance. It has no clinical validation and should never guide patient care or safety-critical decisions. See the [security notes](SECURITY.md).
